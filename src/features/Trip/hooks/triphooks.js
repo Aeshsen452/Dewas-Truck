@@ -138,7 +138,8 @@ const useTripHook = () => {
         updateId,
         enableTouching,
         setViewData,
-        viewData
+        viewData,
+        watch
 
     }
 }

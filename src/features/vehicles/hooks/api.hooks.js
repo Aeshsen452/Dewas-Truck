@@ -3,7 +3,7 @@ import { GetVehicleApi, deleteVehicleApi, addVehicleApi, updateVehicleApi, bulkA
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
-export const useGetVehicle = () => {
+export const useGetVehicle = (timer = 1000) => {
     const [search, setSearch] = useState("");
     const [deboucing, setDebouncing] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
@@ -14,7 +14,7 @@ export const useGetVehicle = () => {
         const Timmer = setTimeout(() => {
             setCurrentPage(1);
             setDebouncing(search);
-        }, 1000);
+        }, timer);
 
         return () => clearTimeout(Timmer)
 

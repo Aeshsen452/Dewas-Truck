@@ -3,7 +3,7 @@ import { getRoutesApi, addRouteApi, deleteRouteApi, editRouteApi, bullAddRouteAp
 import { useEffect, useState } from "react"
 import { toast } from "react-toastify";
 
-export const useGetRoute = () => {
+export const useGetRoute = (timer = 1000) => {
     const [search, setSearch] = useState("");
     const [debounce, setDebounce] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
@@ -13,7 +13,7 @@ export const useGetRoute = () => {
         let Timer = setTimeout(() => {
             setCurrentPage(1)
             setDebounce(search)
-        }, 1000)
+        }, timer)
         return () => clearTimeout(Timer)
     }, [search])
 

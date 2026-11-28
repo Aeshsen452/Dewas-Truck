@@ -2,7 +2,7 @@ import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query"
 import { getDriverApi, createDriverApi, deleteDriverApi, updateDriverApi, bulkAddDriverApi, bulkExportDriverApi } from "../apis/driver.apis"
 import { useEffect, useState } from "react";
 
-export const useGetDriver = () => {
+export const useGetDriver = (timer = 1000) => {
     const [search, setSearch] = useState("");
     const [bouce, setDebounce] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
@@ -13,7 +13,7 @@ export const useGetDriver = () => {
         let Timer = setTimeout(() => {
             setCurrentPage(1);
             setDebounce(search)
-        }, 1000)
+        }, timer)
 
         return () => clearTimeout(Timer)
 

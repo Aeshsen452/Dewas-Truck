@@ -19,6 +19,7 @@ import useModal from "../../../components/Modal/Modal";
 import { Pagination } from "antd";
 import ActionLoader from "../../../components/Loader/ActionLoader";
 import ErrorResult from "../../../components/ResultMessageBox/ErrorResult";
+import { useEffect } from "react";
 
 const TripHome = () => {
 
@@ -39,7 +40,8 @@ const TripHome = () => {
     updateId,
     enableTouching,
     setViewData,
-    viewData
+    viewData,
+    watch
   } = useTripHook();
 
   //  Trip fetching data  
@@ -49,15 +51,15 @@ const TripHome = () => {
   const { updateMutate, updatePending } = useUpdateTrip();
 
   // Driver fetching data 
-  const { data: driverData, isPending: driverPending, error: driverError } = useGetDriver()
+  const { data: driverData, isPending: driverPending, error: driverError, setSearch: DriverSetSearch } = useGetDriver(100)
 
   // vehicleNumber fetching data
 
-  const { data: vehicleData, isPending: vehiclePending, error: vehicleError } = useGetVehicle();
+  const { data: vehicleData, isPending: vehiclePending, error: vehicleError, setSearch: VehicleSetSearch } = useGetVehicle(100);
 
   // Route fetching data 
 
-  const { data: routeData, isPending: routePending, error: routeError } = useGetRoute();
+  const { data: routeData, isPending: routePending, error: routeError, setSearch: RouteSetSearch } = useGetRoute(100);
 
   const { bulkAddTrip, bulkPending, bulkError, progress, excelFile } = useBulkAddTrip();
 
@@ -65,6 +67,28 @@ const TripHome = () => {
 
   const { ExportData, ExportPending } = useExportBulkTrip();
 
+
+  const driverNamePlaced = watch("driverName");
+  const VehiclesNamePlaced = watch("vehicleNumber")
+  const routeNamePlaced = watch("route")
+
+  useEffect(() => {
+    if (driverNamePlaced) {
+      DriverSetSearch(driverNamePlaced);
+    }
+  }, [driverNamePlaced]);
+
+  useEffect(() => {
+    if (VehiclesNamePlaced) {
+      VehicleSetSearch(VehiclesNamePlaced);
+    }
+  }, [VehiclesNamePlaced]);
+
+  useEffect(() => {
+    if (routeNamePlaced) {
+      RouteSetSearch(routeNamePlaced);
+    }
+  }, [routeNamePlaced]);
 
 
 
@@ -219,7 +243,7 @@ const TripHome = () => {
 
 
               {/* Driver Name  */}
-              {driverPending ?
+              {/* {driverPending ?
 
                 <div className="w-full  flex justify-center items-center">
                   <DataSpinner />
@@ -267,12 +291,56 @@ const TripHome = () => {
                   <></>
 
 
-              }
+              } */}
+
+
+
+              <div className="" >
+
+
+                <input
+                  {...register("driverName", {
+                    required: "* Driver Name is Required",
+                    maxLength: {
+                      value: 50,
+                      message: "* Maximum Length is 50"
+                    },
+                    minLength: {
+                      value: 2,
+                      message: "* Minimum Lenght is 2"
+                    }
+                  })}
+                  type="text"
+                  list='driver'
+                  placeholder="Enter Driver Name"
+                  className="border border-gray-400 p-3 outline-none rounded w-full " />
+
+
+
+                <datalist id="driver">
+                  {driverData && driverData.data.length > 0 && driverData?.data.map((d) => (
+                    <option key={d.driverName} value={d.driverName}>
+                      {d.driverName}
+                    </option>
+
+                    ||
+                    <option value=""> No Driver found </option>
+                  ))}
+                </datalist>
+
+
+
+                {
+                  errors.driverName &&
+                  <p className="text-red-700 text-sm">  {errors.driverName.message} </p>
+                }
+
+              </div>
 
 
               {/* Vehicle Number  */}
 
-              {vehiclePending ?
+              {/* {vehiclePending ?
                 <div className="w-full flex justify-center items-center">
                   <DataSpinner />
                 </div>
@@ -321,12 +389,55 @@ const TripHome = () => {
                   :
                   <></>
 
-              }
+              } */}
+
+
+              <div className="" >
+
+
+                <input
+                  {...register("vehicleNumber", {
+                    required: "* Vehicle Number is Required",
+                    maxLength: {
+                      value: 30,
+                      message: "* Maximum Length is 30"
+                    },
+                    minLength: {
+                      value: 5,
+                      message: "* Minimum Lenght is 5"
+                    }
+                  })}
+                  type="text"
+                  list='vehicles'
+                  placeholder="Enter Vehicle Number (ex: MP 09 AB 1234)"
+                  className="border border-gray-400 p-3 outline-none rounded w-full " />
+
+
+
+                <datalist id='vehicles'
+
+                  className='border border-amber-900 p-2 rounded w-full'>
+
+                  {
+                    vehicleData && vehicleData?.data.length > 0 && vehicleData?.data.map((v) => (<option value={v.vehicleNumber}> {v.vehicleNumber} </option>))
+                    ||
+                    <option value=""> No vehicle found </option>
+                  }
+                </datalist>
+
+
+
+                {
+                  errors.vehicleNumber &&
+                  <p className="text-red-700 text-sm">  {errors.vehicleNumber.message} </p>
+                }
+
+              </div>
 
               {/* Route  */}
 
 
-              {routePending ?
+              {/* {routePending ?
                 <div className="w-full flex justify-center items-center h-12">
                   <DataSpinner />
                 </div>
@@ -372,7 +483,48 @@ const TripHome = () => {
                   </div>
                   :
                   <></>
-              }
+              } */}
+
+              <div className="" >
+
+
+                <input
+                  {...register("route", {
+                    required: "* Route  is Required",
+                    maxLength: {
+                      value: 50,
+                      message: "* Maximum Length is 50"
+                    },
+                    minLength: {
+                      value: 5,
+                      message: "* Minimum Lenght is 5"
+                    }
+                  })}
+                  type="text"
+                  list='route'
+                  placeholder="ex. Indore-Pithampur"
+                  className="border border-gray-400 p-3 outline-none rounded w-full " />
+
+
+
+                <datalist id='route'
+
+                  className='border border-amber-900 p-2 rounded w-full'>
+
+                  {
+                    routeData && routeData?.data.length > 0 && routeData?.data.map((r) => (<option value={r.route}> {r.route} </option>))
+
+                  }
+                </datalist>
+
+
+
+                {
+                  errors.route &&
+                  <p className="text-red-700 text-sm">  {errors.route.message} </p>
+                }
+
+              </div>
 
             </div>
 
@@ -409,17 +561,11 @@ const TripHome = () => {
                 <p className="flex justify-center py-2">In Time</p>
 
                 <input
-                  {...register("inTime", {
-                    required: "* In Time is Required",
-
-                  })}
+                  {...register("inTime")}
                   type="datetime-local"
                   className="border border-gray-400 p-3 outline-none rounded w-full " />
 
-                {
-                  errors.inTime &&
-                  <p className="text-red-700 text-sm">  {errors.inTime.message} </p>
-                }
+
 
               </div>
 
@@ -536,17 +682,11 @@ const TripHome = () => {
                     <p className="flex justify-center py-2">UnLoad Time</p>
 
                     <input
-                      {...register("unloadTime", {
-                        required: "* unLoad Time is Required",
-
-                      })}
+                      {...register("unloadTime")}
                       type="datetime-local"
                       className="border border-gray-400 p-3 outline-none rounded w-full " />
 
-                    {
-                      errors.unloadTime &&
-                      <p className="text-red-700 text-sm">  {errors.unloadTime.message} </p>
-                    }
+
 
                   </div>
 
@@ -557,17 +697,11 @@ const TripHome = () => {
                     <p className="flex justify-center py-2">Load Time</p>
 
                     <input
-                      {...register("loadTime", {
-                        required: "* Load Time is Required",
-
-                      })}
+                      {...register("loadTime")}
                       type="datetime-local"
                       className="border border-gray-400 p-3 outline-none rounded w-full " />
 
-                    {
-                      errors.loadTime &&
-                      <p className="text-red-700 text-sm">  {errors.loadTime.message} </p>
-                    }
+
 
                   </div>
 
