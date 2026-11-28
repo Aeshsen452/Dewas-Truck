@@ -7,12 +7,12 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      '/api': {
-        target: 'https://deeva-backend.onrender.com',
-      }
-
-    }
-  }
+      "/api": {
+        target: "https://deeva-backend.onrender.com",
+        changeOrigin: true,
+      },
+    },
+  },
 })
 
 

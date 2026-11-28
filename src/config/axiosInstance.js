@@ -1,10 +1,10 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.PRIVATE_API_SECRET
 
+const baseURL = import.meta.env.VITE_API_URL || "/api";
 
 export const AxiosInstance = axios.create({
     baseURL,
-    withCredentials: true
-})
+    withCredentials: true,
+});
 
