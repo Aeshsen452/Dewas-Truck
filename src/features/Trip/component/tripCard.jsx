@@ -408,7 +408,7 @@ const TripTable = ({ data = [], handleSetUpdate }) => {
         // { label: "Trip Time Difference", key: "payroll.tripTimeDifference" },
         // { label: "Trip Salary", key: "payroll.tripSalary" },
         // { label: "Total Salary", key: "payroll.TotalSalary" },
-        // { label: "Trip Status", key: "payroll.tripStatus", status: true },
+        { label: "Trip Status", key: "payroll.tripStatus", status: true },
         // { label: "Trip Time Taken", key: "payroll.tripTimeTaken" },
         // { label: "Trip Late Charge", key: "payroll.TripLateCharge" },
         // { label: "Trip Incentive", key: "payroll.TripIncentiveAmount" },
