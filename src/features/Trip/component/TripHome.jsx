@@ -879,26 +879,33 @@ const TripHome = () => {
             </div>
 
             :
-            <>
+            data.data.length > 0 ?
+              <>
 
-              <TripTable
-                data={data?.data}
-                handleSetUpdate={handleSetUpdate}
+
+                <TripTable
+                  data={data?.data}
+                  handleSetUpdate={handleSetUpdate}
+                />
+
+
+
+                <Pagination pageSize={itemPerPage}
+                  defaultCurrent={currentPage}
+                  total={data.total}
+                  onChange={(key) => setCurrentPage(key)}
+                  align="center"
+                  showSizeChanger={false}
+                />
+
+
+              </>
+              :
+
+              <DataNotFound
+                title="No Entry for Today"
+                desc="Please add today's entry to display."
               />
-
-
-
-              <Pagination pageSize={itemPerPage}
-                defaultCurrent={currentPage}
-                total={data.total}
-                onChange={(key) => setCurrentPage(key)}
-                align="center"
-                showSizeChanger={false}
-              />
-
-
-            </>
-
 
 
 

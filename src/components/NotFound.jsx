@@ -1,4 +1,4 @@
-export default function DataNotFound() {
+export default function DataNotFound({ title = "No data found", desc = "There is no data available to display." }) {
     return (
         <div className="flex min-h-[300px] w-full items-center justify-center">
             <div className="text-center">
@@ -24,11 +24,11 @@ export default function DataNotFound() {
                 </div>
 
                 <h3 className="text-base font-semibold text-slate-800">
-                    No data found
+                    {title}
                 </h3>
 
                 <p className="mt-1 text-sm text-slate-500">
-                    There is no data available to display.
+                    {desc}
                 </p>
             </div>
         </div>
