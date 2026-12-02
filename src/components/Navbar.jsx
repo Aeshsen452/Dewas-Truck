@@ -3,7 +3,7 @@ import UserMenu from "./userAccount";
 
 const Navbar = () => {
     return (
-        <nav className="w-full border-b border-gray-200 sticky top-0 z-50 bg-white" onClick={(e)=>e.stopPropagation()}>
+        <nav className="w-full border-b border-gray-200 sticky top-0 z-50 bg-white" onClick={(e) => e.stopPropagation()}>
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
 
                 {/* Left */}

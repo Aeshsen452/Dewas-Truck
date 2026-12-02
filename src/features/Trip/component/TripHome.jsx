@@ -24,7 +24,7 @@ import TripTable from "./tripCard";
 import MonthCalender from "../../../components/MonthCalender";
 import { SelectingCalender } from "../state/trip.state";
 import { useSelector } from "react-redux";
-
+import SubHeader from "../../../components/SubHeader";
 
 const TripHome = () => {
 
@@ -126,38 +126,9 @@ const TripHome = () => {
           <div className="flex-1 lg:flex justify-end items-center p-3 gap-x-5 hidden  relative">
 
 
-            <div className='relative w-20 flex justify-end  h-16 '
-              onMouseEnter={OpenExcelBox}
-              onMouseLeave={closeExcelBox}
-            >
-
-
-              <button className='cursor-pointer'>
-                <Menu size={20} className='text-gray-500' />
-              </button>
-
-
-
-              {ExcelDataBox &&
-
-                <div className='w-24 h-20 bg-white border border-gray-400 flex flex-col gap-y-2 justify-center items-center absolute top-5 right-7 rounded-b-xl rounded-tl-3xl p-5'
-                >
-                  <button className='hover:font-bold text-sm  hover:border-b-2 hover:border-blue-700 cursor-pointer flex justify-center items-center gap-x-2' onClick={openFileBox}>Import <Upload size={15} /></button>
-
-                  <button className='hover:font-bold text-sm  hover:border-b-2 hover:border-blue-700 cursor-pointer flex justify-center items-center gap-x-2' onClick={ExportData}>
-
-                    {ExportPending ? <ActionLoader /> :
-                      <>  Export <Download size={15} />    </>
-
-                    }
-
-                  </button>
-
-
-                </div>
-              }
-
-            </div>
+            {ExportPending ? <ActionLoader /> :
+              <SubHeader fn1={openFileBox} fn2={ExportData} />
+            }
 
 
 
@@ -909,42 +880,6 @@ const TripHome = () => {
 
 
 
-          // (data && data?.data.length) > 0 ?
-
-          //   <div className="flex flex-col gap-y-5">
-          //     {/* // cards display here   */}
-          //     <div className="py-5 grid lg:grid-cols-4  gap-3  w-full">
-
-          //       {data?.data.map((t) =>
-
-          //         <VehicleCard
-          //           key={t._id}
-          //           handleDelete={deleteMutate}
-          //           deletePending={deletePending}
-          //           deleteId={deleteId}
-          //           handleSetUpdate={handleSetUpdate}
-          //           onView={handleClick}
-
-          //           data={t} />
-
-          //       )}
-
-          //     </div>
-
-          //     {/* scroll to top button  */}
-
-          //     <Pagination pageSize={itemPerPage}
-          //       defaultCurrent={currentPage}
-          //       total={data.total}
-          //       onChange={(key) => setCurrentPage(key)}
-          //       align="center"
-          //       showSizeChanger={false}
-          //     />
-          //     <Scroll />
-
-          //   </div>
-          //   :
-          //   <DataNotFound />
 
         }
 

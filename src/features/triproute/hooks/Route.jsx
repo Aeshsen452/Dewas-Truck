@@ -17,9 +17,6 @@ const useRoute = () => {
     }
 
 
-    //  import export popup bar show 
-    const [ExcelDataBox, setExcelDataBox] = useState(false);
-
     // File Popup 
     const [openFilePopup, setFilePopup] = useState(false);
 
@@ -49,22 +46,6 @@ const useRoute = () => {
     }
 
 
-
-
-    //  closing import export box on hover
-    const closeExcelBox = () => {
-        setExcelDataBox(false)
-    }
-
-
-    // open import export box on hover 
-
-    const OpenExcelBox = () => {
-        setExcelDataBox(true)
-    }
-
-
-
     // Excel File Mangment actions for close and open 
 
     const closeFileBox = () => {
@@ -74,18 +55,9 @@ const useRoute = () => {
     //  open File uplaod  dialog 
     const openFileBox = () => {
         setFilePopup(true);
-        closeExcelBox();
-
     }
 
 
-
-    const handleExcelFile = (file) => {
-        dispatch(setFile(file));
-        const formdata = new FormData();
-        formdata.append("file", file)
-        dispatch(uploadVechileExcelFile(formdata))
-    }
 
 
 
@@ -97,19 +69,14 @@ const useRoute = () => {
         handleSubmit,
         openAddingBox,
         setOpenBox,
-        setUpdateId,
         updateId,
         setUpData,
-        scrollTop,
         Closing,
-        closeExcelBox,
-        OpenExcelBox,
         openFileBox,
         closeFileBox,
-        handleExcelFile,
         openFilePopup,
-        ExcelDataBox
     }
+
 
 
 }

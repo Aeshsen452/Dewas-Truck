@@ -13,18 +13,16 @@ import Scroll from "../../../components/Scoll";
 import ErrorComponent from "../../../components/ErrorMessage";
 import { Pagination } from "antd";
 import ActionLoader from "../../../components/Loader/ActionLoader";
+import SubHeader from "../../../components/SubHeader";
 
 const TripHome = () => {
 
   const { register, errors, handleSubmit,
-    openAddingBox, setOpenBox, Closing, setUpdateId,
+    openAddingBox, setOpenBox, Closing,
     updateId, setUpData,
-    closeExcelBox,
-    OpenExcelBox,
     openFileBox,
     closeFileBox,
-    handleExcelFile,
-    openFilePopup, ExcelDataBox
+    openFilePopup,
   } = useRoute();
 
 
@@ -58,36 +56,10 @@ const TripHome = () => {
           </div>
 
           <div className="flex-1  flex justify-end items-center p-3 gap-x-5  relative">
-            <div className='relative w-20 flex justify-end  h-10'
-              onMouseEnter={OpenExcelBox}
-              onMouseLeave={closeExcelBox}
-            >
-              <button className='cursor-pointer'>
-                <Menu size={20} className='text-gray-500' />
-              </button>
 
-
-              {ExcelDataBox &&
-
-                <div className='w-24 h-20 bg-white border border-gray-400 flex flex-col gap-y-2 justify-center items-center absolute top-5 right-7 rounded-b-xl rounded-tl-3xl p-5'
-                >
-                  <button className='hover:font-bold text-sm  hover:border-b-2 hover:border-blue-700 cursor-pointer flex justify-center items-center gap-x-2' onClick={openFileBox}>Import <Upload size={15} /></button>
-
-                  <button className='hover:font-bold text-sm  hover:border-b-2 hover:border-blue-700 cursor-pointer flex justify-center items-center gap-x-2' onClick={ExportData} disabled={ExportPending}>
-                    {
-                      ExportPending ? <ActionLoader /> : <>  Export <Download size={15} />  </>
-                    }
-
-
-
-                  </button>
-
-
-                </div>
-              }
-
-            </div>
-
+            {ExportPending ? <ActionLoader /> :
+              <SubHeader fn1={openFileBox} fn2={ExportData} />
+            }
 
             <button
               onClick={() => setOpenBox(!openAddingBox)}
@@ -305,7 +277,8 @@ const TripHome = () => {
                 <div className="py-5 grid grid-cols-1 lg:grid-cols-4 gap-3  w-full">
                   {
                     data.data.map(r => (
-                      <TripCard key={r.id} trip={r}
+                      <TripCard key={r.id}
+                        trip={r}
                         handleDelete={deleteMutate}
                         update={setUpData}
                         updatePending={updatePending}
@@ -330,7 +303,7 @@ const TripHome = () => {
 
                 />
 
-                <Scroll />
+
 
 
 

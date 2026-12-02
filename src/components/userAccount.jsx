@@ -3,7 +3,7 @@ import { DownOutlined, SettingOutlined } from '@ant-design/icons';
 import { Dropdown, Space } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 const items = [
-   
+
     {
         key: '1',
         label: 'Profile',
@@ -14,11 +14,12 @@ const items = [
         label: 'Logout',
         // extra: '⌘B',
     },
-  
+
 ];
 const UserMenu = () => (
     <Dropdown menu={{ items }}>
-        <a onClick={(e,key) => {e.preventDefault();
+        <a onClick={(e, key) => {
+            e.preventDefault();
             console.log(e.target.value)
         }}>
             <Space>

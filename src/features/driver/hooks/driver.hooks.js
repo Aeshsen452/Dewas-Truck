@@ -7,8 +7,6 @@ const useDriverHook = () => {
     // Form show or hide 
     const [open, setOpen] = useState(null);
 
-    //  import export popup bar show 
-    const [ExcelDataBox, setExcelDataBox] = useState(false);
 
     // File Popup 
     const [openFilePopup, setFilePopup] = useState(false);
@@ -27,19 +25,6 @@ const useDriverHook = () => {
 
 
 
-    //  closing import export box on hover
-    const closeExcelBox = () => {
-        setExcelDataBox(false)
-    }
-
-
-    // open import export box on hover 
-
-    const OpenExcelBox = () => {
-        setExcelDataBox(true)
-    }
-
-
 
     // Excel File Mangment actions for close and open 
 
@@ -50,7 +35,7 @@ const useDriverHook = () => {
     //  open File uplaod  dialog 
     const openFileBox = () => {
         setFilePopup(true);
-        closeExcelBox();
+
     }
 
 
@@ -88,7 +73,8 @@ const useDriverHook = () => {
 
 
     return {
-        register, handleSubmit, errors, ExcelDataBox, closeExcelBox, OpenExcelBox, openFilePopup
+        register, handleSubmit, errors,
+        openFilePopup
         , openFileBox, OpenForm, CloseForm, open,
         SetUpdatedData, updatedId, closeFileBox, setFiles, files,
         progress, setProgress
