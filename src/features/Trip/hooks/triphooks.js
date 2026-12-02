@@ -113,7 +113,6 @@ const useTripHook = () => {
 
     // set Data to state 
     const handleSetUpdate = (data) => {
-        console.log("data is comming", data)
         setUpdateId(data);
         setOpen(true)
         reset(data);

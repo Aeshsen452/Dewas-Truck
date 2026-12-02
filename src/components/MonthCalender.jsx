@@ -1,20 +1,18 @@
 import { CalendarDays } from "lucide-react";
 import { useRef, useState } from "react";
-import { handleMonthYear } from "../../../utils/FormatYearMonth";
-import { SelectingCalender } from "../state/dash.Slice";
-import { useDispatch, useSelector } from "react-redux";
+import { handleMonthYear } from "../utils/FormatYearMonth";
+import { useDispatch } from "react-redux";
 
-const MonthCalender = () => {
+const MonthCalender = ({ calender, SelectingCalender }) => {
     const calenderRef = useRef(null);
     const dispatch = useDispatch();
-    const { calender } = useSelector((state) => state.dash);
 
     const handleClick = () => {
         calenderRef.current?.showPicker();
     };
 
     return (
-        <div className="relative flex w-full items-center justify-end gap-2 pr-10 text-sm text-gray-600">
+        <div className="relative flex w-full items-center justify-end gap-2 pr-3 py-2 text-sm text-gray-600 ">
 
             <CalendarDays
                 className="h-4 w-4 cursor-pointer hover:text-blue-600"
@@ -30,7 +28,7 @@ const MonthCalender = () => {
                 ref={calenderRef}
                 type="month"
                 value={calender}
-                onChange={(e) => dispatch(SelectingCalender(e.target.value))}
+                onChange={(e) => { dispatch(SelectingCalender(e.target.value)) }}
                 className="pointer-events-none absolute right-5 top-5 h-1 w-1 opacity-0"
             />
         </div>

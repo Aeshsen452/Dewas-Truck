@@ -1,6 +1,6 @@
 
 import DriverSelectCard from "./DriverSelectCard";
-import MonthCalender from "./MonthCalender";
+import MonthCalender from "../../../components/MonthCalender";
 import { useGetDashBoardData, useGetMonthlySalary } from "../hooks/TanStakApi.hook";
 import DataFetchingSpinner from "../../../components/Loader/DataFetchingSpinner";
 import DriverTree from "./Tree";
@@ -12,8 +12,8 @@ import { useSelector } from "react-redux";
 import SearchBar from "../../../components/SearchBar";
 import { Pagination } from "antd";
 import { FileDown } from "lucide-react"
+import { SelectingCalender } from "../state/dash.Slice";
 
-import Preloader from "../../../components/LandingComponent";
 
 export default function DriverDashboard() {
 
@@ -27,6 +27,7 @@ export default function DriverDashboard() {
     const { ExportData, ExportPending } = useGetMonthlySalary()
 
 
+
     // if (isPending) {
     //     return <Preloader />
     // }
@@ -35,8 +36,11 @@ export default function DriverDashboard() {
         <div className=" bg-gray-50">
             {/* Header */}
             <header className="pt-3 flex flex-col w-full justify-end">
+                <div className="px-6">
 
-                <MonthCalender />
+                    <MonthCalender calender={calender} SelectingCalender={SelectingCalender} />
+                </div>
+
                 {
                     !selectedDriver && calender && data && data.data.length > 0 &&
                     <div className="flex justify-end py-3 px-8 text-sm">
@@ -96,7 +100,7 @@ export default function DriverDashboard() {
                                     </div>
                                 </>
                                 :
-                                data && data.data.length > 0 ?
+                                data && data?.data?.length > 0 ?
 
                                     <>
 

@@ -8,12 +8,12 @@ const SelectComponent = ({ data }) => {
     const { selectedDriver } = useSelector((state) => state.dash)
 
 
-    const options = data.data.map((item) => ({
+    const options = data?.data?.map((item) => ({
         value: item.driverName,
         label: item.driverName,
     }));
 
-    options.unshift(
+    options?.unshift(
         {
             value: "",
             label: "Select an option"

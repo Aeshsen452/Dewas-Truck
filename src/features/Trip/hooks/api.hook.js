@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { getTripApi, addTripApi, deleteTripApi, updateTripApi, bulkTripApi, bulkExportTripApi } from "../api/trip.api"
 import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
+import { useSelector } from "react-redux"
+
 
 export const useGetTrip = () => {
     const [search, setSearch] = useState("")
@@ -135,8 +137,9 @@ export const useBulkAddTrip = () => {
 }
 
 export const useExportBulkTrip = () => {
+    const { calender } = useSelector((state) => state.trip)
     const { mutate, isPending } = useMutation({
-        mutationFn: bulkExportTripApi,
+        mutationFn: () => bulkExportTripApi(`/trip/bulk?calender=${calender}`),
         onSuccess: (blob) => {
             const url = window.URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -150,7 +153,8 @@ export const useExportBulkTrip = () => {
         },
         onError: (error) => {
             toast.error(error.response?.data.message || "Failed to downold excel file");
-        }
+        },
+
     })
 
     return {

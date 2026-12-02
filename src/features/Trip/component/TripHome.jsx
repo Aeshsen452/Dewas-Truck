@@ -20,6 +20,11 @@ import { Pagination } from "antd";
 import ActionLoader from "../../../components/Loader/ActionLoader";
 import ErrorResult from "../../../components/ResultMessageBox/ErrorResult";
 import { useEffect } from "react";
+import TripTable from "./tripCard";
+import MonthCalender from "../../../components/MonthCalender";
+import { SelectingCalender } from "../state/trip.state";
+import { useSelector } from "react-redux";
+
 
 const TripHome = () => {
 
@@ -46,6 +51,7 @@ const TripHome = () => {
 
   //  Trip fetching data  
   const { data, isPending, error, setSearch, search, itemPerPage, currentPage, setCurrentPage } = useGetTrip();
+
   const { createMutate, createPending } = useAddTrip();
   const { deleteMutate, deletePending, deleteId } = useDeletTrip();
   const { updateMutate, updatePending } = useUpdateTrip();
@@ -66,6 +72,8 @@ const TripHome = () => {
   const { contextHolder, handleClick } = useModal();
 
   const { ExportData, ExportPending } = useExportBulkTrip();
+
+  const { calender } = useSelector((state) => state.trip)
 
 
   const driverNamePlaced = watch("driverName");
@@ -98,6 +106,8 @@ const TripHome = () => {
     </div>
   }
 
+
+
   // main 
 
   return (
@@ -106,7 +116,7 @@ const TripHome = () => {
       {contextHolder}
 
       {/* header portion  */}
-      <div className=" w-full">
+      <div className=" w-full" onClick={(e) => e.stopPropagation()}>
         <div className="flex flex-col lg:flex-row justify-between items-center  gap-x-5  relative">
 
           <div className="lg:flex-1 w-full">
@@ -116,7 +126,7 @@ const TripHome = () => {
           <div className="flex-1 lg:flex justify-end items-center p-3 gap-x-5 hidden  relative">
 
 
-            <div className='relative w-20 flex justify-end  h-10'
+            <div className='relative w-20 flex justify-end  h-16 '
               onMouseEnter={OpenExcelBox}
               onMouseLeave={closeExcelBox}
             >
@@ -125,6 +135,7 @@ const TripHome = () => {
               <button className='cursor-pointer'>
                 <Menu size={20} className='text-gray-500' />
               </button>
+
 
 
               {ExcelDataBox &&
@@ -150,13 +161,20 @@ const TripHome = () => {
 
 
 
-            <button
-              onClick={OpenForm}
-              className="bg-blue-700 p-2 rounded-lg text-white cursor-pointer font-bold">
+            <div>
+              <button
+                onClick={OpenForm}
+                className="bg-blue-700 p-2 rounded-lg text-white cursor-pointer font-bold">
 
-              {updateId ? "Update Trip" : " Add Trip"}
+                {updateId ? "Update Trip" : " Add Trip"}
 
-            </button>
+              </button>
+
+
+
+            </div>
+
+
 
 
           </div>
@@ -845,7 +863,7 @@ const TripHome = () => {
 
 
       </div>
-
+      <MonthCalender calender={calender} SelectingCalender={SelectingCalender} />
 
 
 
@@ -855,50 +873,71 @@ const TripHome = () => {
 
         {
 
-          isPending ?
+          isPending || updatePending || createPending ?
             <div className="w-full h-[80vh] flex justify-center items-center">
               <DataFetchingSpinner />
             </div>
 
             :
-            (data && data?.data.length) > 0 ?
+            <>
 
-              <div className="flex flex-col gap-y-5">
-                {/* // cards display here   */}
-                <div className="py-5 grid lg:grid-cols-4  gap-3  w-full">
+              <TripTable
+                data={data?.data}
+                handleSetUpdate={handleSetUpdate}
+              />
 
-                  {data?.data.map((t) =>
 
-                    <VehicleCard
-                      key={t._id}
-                      handleDelete={deleteMutate}
-                      deletePending={deletePending}
-                      deleteId={deleteId}
-                      handleSetUpdate={handleSetUpdate}
-                      onView={handleClick}
 
-                      data={t} />
+              <Pagination pageSize={itemPerPage}
+                defaultCurrent={currentPage}
+                total={data.total}
+                onChange={(key) => setCurrentPage(key)}
+                align="center"
+                showSizeChanger={false}
+              />
 
-                  )}
 
-                </div>
+            </>
 
-                {/* scroll to top button  */}
 
-                <Pagination pageSize={itemPerPage}
-                  defaultCurrent={currentPage}
-                  total={data.total}
-                  onChange={(key) => setCurrentPage(key)}
-                  align="center"
-                  showSizeChanger={false}
-                />
-                <Scroll />
 
-              </div>
 
-              // when no data found
-              :
-              <DataNotFound />
+          // (data && data?.data.length) > 0 ?
+
+          //   <div className="flex flex-col gap-y-5">
+          //     {/* // cards display here   */}
+          //     <div className="py-5 grid lg:grid-cols-4  gap-3  w-full">
+
+          //       {data?.data.map((t) =>
+
+          //         <VehicleCard
+          //           key={t._id}
+          //           handleDelete={deleteMutate}
+          //           deletePending={deletePending}
+          //           deleteId={deleteId}
+          //           handleSetUpdate={handleSetUpdate}
+          //           onView={handleClick}
+
+          //           data={t} />
+
+          //       )}
+
+          //     </div>
+
+          //     {/* scroll to top button  */}
+
+          //     <Pagination pageSize={itemPerPage}
+          //       defaultCurrent={currentPage}
+          //       total={data.total}
+          //       onChange={(key) => setCurrentPage(key)}
+          //       align="center"
+          //       showSizeChanger={false}
+          //     />
+          //     <Scroll />
+
+          //   </div>
+          //   :
+          //   <DataNotFound />
 
         }
 
@@ -909,13 +948,13 @@ const TripHome = () => {
 
 
       {bulkPending && (
-        <div className="absolute  z-50 opacity-90  w-full min-h-full flex justify-center py-5 ">
+        <div className="absolute  z-50 opacity-90  w-full min-h-full flex justify-center py-5 " onClick={(e) => e.stopPropagation()}>
           <FileUploading file={excelFile} progress={progress} />
         </div>
       )}
 
       {openFilePopup && (
-        <div className="absolute  z-50 opacity-90  w-full min-h-full flex justify-center py-5 ">
+        <div className="absolute  z-50 opacity-90  w-full min-h-full flex justify-center py-5 " onClick={(e) => e.stopPropagation()}>
           <FileUploadPopup onClose={closeFileBox} filesrc={tripExcelSample} onUpload={file => bulkAddTrip(file)} />
         </div>
       )}

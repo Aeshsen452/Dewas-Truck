@@ -1,6 +1,7 @@
 import { AxiosInstance } from "../../../config/axiosInstance";
 
 
+
 export const getTripApi = async (url) => {
     try {
         const { data } = await AxiosInstance.get(url);
@@ -54,9 +55,10 @@ export const bulkTripApi = async (file, setprogress) => {
     }
 }
 
-export const bulkExportTripApi = async () => {
+export const bulkExportTripApi = async (url) => {
+
     try {
-        const { data } = await AxiosInstance.get("/trip/bulk", {
+        const { data } = await AxiosInstance.get(url, {
             responseType: "blob"
         })
         return data
