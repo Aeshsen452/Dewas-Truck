@@ -98,26 +98,23 @@ const TripTable = ({ data = [], handleSetUpdate }) => {
                                         item?.closingStatus === "complete" ? item?.payroll?.tripStatus ?? "" : ""
                                     )}`}
                                 >
-                                    <td className="px-4 py-3">
-
+                                    <td className="px-4 py-3 flex gap-x-2">
 
                                         {
-                                            item?.closingStatus === "complete" ?
-                                                <span>
-
-                                                    <CircleCheckBig size={16} className="text-green-700" />
-                                                </span> :
-
-                                                <button
-                                                    onClick={() => handleSetUpdate(item)}
-
-                                                    className="flex  items-center justify-center gap-2 cursor-pointer "
-                                                >
-                                                    <Pencil size={16} />
-
-                                                </button>
-
+                                            item?.closingStatus === "complete" &&
+                                            <span>
+                                                <CircleCheckBig size={16} className="text-green-700" />
+                                            </span>
                                         }
+
+                                        <button
+                                            onClick={() => handleSetUpdate(item)}
+
+                                            className="flex  items-center justify-center gap-2 cursor-pointer "
+                                        >
+                                            <Pencil size={16} />
+
+                                        </button>
 
 
                                     </td>
