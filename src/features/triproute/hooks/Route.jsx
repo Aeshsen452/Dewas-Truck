@@ -57,6 +57,10 @@ const useRoute = () => {
         setFilePopup(true);
     }
 
+    const OpenForm = () => {
+        setOpenBox(!openAddingBox)
+    }
+
 
 
 
@@ -75,6 +79,7 @@ const useRoute = () => {
         openFileBox,
         closeFileBox,
         openFilePopup,
+        OpenForm
     }
 
 

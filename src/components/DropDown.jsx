@@ -16,7 +16,7 @@ const items = [
     },
 
 ];
-const SubHeader = ({ fn1, fn2 }) => (
+const ExcelDropDown = ({ fn1, fn2 }) => (
     <Dropdown menu={{
         items, onClick: ({ key }) => {
             if (key === "1") {
@@ -35,4 +35,4 @@ const SubHeader = ({ fn1, fn2 }) => (
         </a>
     </Dropdown>
 );
-export default SubHeader;
+export default ExcelDropDown;

@@ -1,56 +1,67 @@
+
 import { SquarePen, Trash, PhoneCall, UserStar } from "lucide-react"
 import ActionLoader from "../../../components/Loader/ActionLoader"
 
-const DriverCard = ({ v, handleDeleteDriver, update, deletePending, deleteId }) => {
-
+const DriverCard = ({ v, index, handleDeleteDriver, update, deletePending, deleteId }) => {
     const deleting = deletePending && deleteId === v._id
 
     return (
-        <div
+        <tr
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-xl shadow-md p-4 border border-gray-200 flex flex-col gap-y-1 reveal">
-            <h5 className=" font-semibold text-gray-800 col-span-2 flex items-center gap-x-2">
-                <UserStar size={18} className="text-green-500" />
-                : {v.driverName}
-            </h5>
-            <h5 className="font-semibold text-gray-800 col-span-2 flex items-center gap-x-2">
+            className="border-b border-slate-200  transition-colors"
+        >
+            {typeof index === "number" && (
+                <td className="px-4 py-3 text-sm font-medium text-gray-500">
+                    {index + 1}
+                </td>
+            )}
 
-                <PhoneCall size={18} className="text-green-500" />
-
-                : {v.driverNumber}
-            </h5>
-
-            {deleting ?
-                <div className="flex justify-center items-center py-2">
-                    <ActionLoader />
+            <td className="px-4 py-1 text-sm font-semibold text-gray-800">
+                <div className="flex items-center gap-2">
+                    <UserStar size={18} className="text-green-600 shrink-0" />
+                    <span>{v.driverName}</span>
                 </div>
-                :
-                <div className='flex justify-center items-center'>
-                    <button
-                        disabled={deletePending}
-                        className="text-green-700 px-5 py-2"
-                        style={{
-                            cursor: deletePending ? "not-allowed" : "pointer"
-                        }}
-                        onClick={() => update(v)}
-                    >
-                        <SquarePen size={18} />
-                    </button>
-                    <button
-                        disabled={deletePending}
-                        className="text-red-700 px-5 py-2  "
-                        onClick={() => handleDeleteDriver(v._id)}
-                        style={{
-                            cursor: deletePending ? "not-allowed" : "pointer"
-                        }}
-                    >
-                        <Trash size={18} />
-                    </button>
+            </td>
 
+            <td className="px-4 py-1 text-sm font-medium text-gray-700">
+                <div className="flex items-center gap-2">
+                    <PhoneCall size={18} className="text-green-600 shrink-0" />
+                    <span>{v.driverNumber}</span>
                 </div>
-            }
+            </td>
 
-        </div>
+            <td className="px-4 py-1 text-sm">
+                {deleting ? (
+                    <div className="flex justify-center items-center py-1">
+                        <ActionLoader />
+                    </div>
+                ) : (
+                    <div className="flex justify-center items-center gap-2">
+                        <button
+                            type="button"
+                            disabled={deletePending}
+                            title="Edit Driver"
+                            onClick={() => update(v)}
+                            className="p-2 rounded-lg text-green-700 hover:bg-green-50 transition-colors disabled:opacity-50"
+                            style={{ cursor: deletePending ? "not-allowed" : "pointer" }}
+                        >
+                            <SquarePen size={18} />
+                        </button>
+
+                        <button
+                            type="button"
+                            disabled={deletePending}
+                            title="Delete Driver"
+                            onClick={() => handleDeleteDriver(v._id)}
+                            className="p-2 rounded-lg text-red-700 hover:bg-red-50 transition-colors disabled:opacity-50"
+                            style={{ cursor: deletePending ? "not-allowed" : "pointer" }}
+                        >
+                            <Trash size={18} />
+                        </button>
+                    </div>
+                )}
+            </td>
+        </tr>
     )
 }
 

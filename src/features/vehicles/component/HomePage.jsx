@@ -13,7 +13,8 @@ import Scroll from '../../../components/Scoll';
 import ErrorComponent from '../../../components/ErrorMessage';
 import { Pagination } from 'antd';
 import ActionLoader from '../../../components/Loader/ActionLoader';
-import SubHeader from '../../../components/SubHeader';
+import ExcelDropDown from '../../../components/DropDown';
+import Subnavbar from '../../../components/Subnavbar';
 
 const HomePage = () => {
 
@@ -53,40 +54,24 @@ const HomePage = () => {
     // main 
 
     return (
-        < div className="flex flex-col relative min-h-full items-center justify-center bg-slate-100 p-6 " >
+        < div className="flex flex-col relative min-h-full items-center justify-center bg-[#f9fafb]  p-6 " >
 
 
 
             {/* header portion  */}
             <div className=" w-full">
 
-                <div className="flex justify-between items-center p-3 gap-x-5  relative">
+                <Subnavbar
+                    search={search}
+                    setSearch={setSearch}
+                    ExportPending={ExportPending}
+                    openFileBox={openFileBox}
+                    ExportData={ExportData}
+                    OpenForm={OpenForm}
+                    updateId={updateId}
+                    name="Vehicle"
 
-                    <div className="flex-1">
-                        <SearchBar search={search} setSearch={setSearch} />
-                    </div>
-
-                    <div className="flex justify-end items-center p-3 gap-x-5  relative">
-
-
-                        {ExportPending ? <ActionLoader /> :
-                            <SubHeader fn1={openFileBox} fn2={ExportData} />
-                        }
-
-
-
-                        <button
-                            onClick={OpenForm}
-                            className="bg-blue-700 p-2 rounded-lg text-white cursor-pointer font-bold">
-
-                            {updateId ? "Update vehicle" : " Add vehicle"}
-
-                        </button>
-
-
-                    </div>
-                </div>
-
+                />
 
 
                 {
@@ -183,27 +168,40 @@ const HomePage = () => {
                     :
                     (data && data.data.length > 0) ?
 
-                        <>
 
-                            <div className="flex flex-col gap-y-5">
-                                {/* // cards display here   */}
-                                <div className="py-5 grid grid-cols-2 lg:grid-cols-4 gap-3  w-full">
-                                    {
-                                        data.data.map((v) => (<VehicleCard v={v} key={v._id}
+
+
+                        <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm py-2 ">
+                            <table className="w-full text-left border-collapse mb-3">
+                                <thead className=" text-gray-700 text-xs uppercase tracking-wider border-b border-gray-200">
+                                    <tr>
+                                        <th className="px-4 py-3">Sr no.</th>
+                                        <th className="px-4 py-3">Vehicle Number</th>
+                                        <th className="px-4 py-3 text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {data.data?.map((v, index) => (
+
+
+
+
+                                        <VehicleCard v={v} key={v._id}
+                                            index={index}
                                             handleDeleteVehicle={deleteMutate}
                                             deletePending={deletePending}
                                             deleteId={deleteId}
                                             update={handleSetUpdate}
-                                        />))
-                                    }
+                                        />
 
-                                </div>
 
-                                {/* scroll to top button  */}
 
-                                <Scroll />
 
-                            </div>
+
+                                    ))}
+                                </tbody>
+                            </table>
+
                             <Pagination align="center" defaultCurrent={currentPage} total={data.total}
                                 pageSize={itemPerPage}
                                 showSizeChanger={false}
@@ -211,7 +209,38 @@ const HomePage = () => {
                             />
 
 
-                        </>
+                        </div>
+
+
+                        // <>
+
+                        //     <div className="flex flex-col gap-y-5">
+                        //         {/* // cards display here   */}
+                        //         <div className="py-5 grid grid-cols-2 lg:grid-cols-4 gap-3  w-full">
+                        //             {
+                        //                 data.data.map((v) => (<VehicleCard v={v} key={v._id}
+                        //                     handleDeleteVehicle={deleteMutate}
+                        //                     deletePending={deletePending}
+                        //                     deleteId={deleteId}
+                        //                     update={handleSetUpdate}
+                        //                 />))
+                        //             }
+
+                        //         </div>
+
+                        //         {/* scroll to top button  */}
+
+                        //         <Scroll />
+
+                        //     </div>
+                        //     <Pagination align="center" defaultCurrent={currentPage} total={data.total}
+                        //         pageSize={itemPerPage}
+                        //         showSizeChanger={false}
+                        //         onChange={(key) => setCurrentPage(key)}
+                        //     />
+
+
+                        // </>
                         // when no data found
                         :
                         <DataNotFound />

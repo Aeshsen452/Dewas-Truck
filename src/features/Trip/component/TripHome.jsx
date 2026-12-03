@@ -24,7 +24,7 @@ import TripTable from "./tripCard";
 import MonthCalender from "../../../components/MonthCalender";
 import { SelectingCalender } from "../state/trip.state";
 import { useSelector } from "react-redux";
-import SubHeader from "../../../components/SubHeader";
+import ExcelDropDown from "../../../components/DropDown";
 
 const TripHome = () => {
 
@@ -111,7 +111,7 @@ const TripHome = () => {
   // main 
 
   return (
-    < div className="flex flex-col relative min-h-full items-center justify-center bg-slate-100 p-6 " >
+    < div className="flex flex-col relative min-h-full items-center justify-center bg-[#f9fafb] p-6 " >
 
       {contextHolder}
 
@@ -123,11 +123,15 @@ const TripHome = () => {
             <SearchBar search={search} setSearch={setSearch} />
           </div>
 
-          <div className="flex-1 lg:flex justify-end items-center p-3 gap-x-5 hidden  relative">
+          <div className="flex-1 flex justify-end items-center py-2 gap-x-5">
+
+            <div>
+              <MonthCalender calender={calender} SelectingCalender={SelectingCalender} type="date" />
+            </div>
 
 
             {ExportPending ? <ActionLoader /> :
-              <SubHeader fn1={openFileBox} fn2={ExportData} />
+              <ExcelDropDown fn1={openFileBox} fn2={ExportData} />
             }
 
 
@@ -149,6 +153,8 @@ const TripHome = () => {
 
 
           </div>
+
+
 
 
         </div>
@@ -834,7 +840,9 @@ const TripHome = () => {
 
 
       </div>
-      <MonthCalender calender={calender} SelectingCalender={SelectingCalender} type="date" />
+
+
+
 
 
 

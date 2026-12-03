@@ -1,19 +1,13 @@
-
 import useRoute from "../hooks/Route";
 import TripCard from "./TripCard";
 import DataNotFound from "../../../components/NotFound";
 import DataFetchingSpinner from "../../../components/Loader/DataFetchingSpinner";
-import { Menu, Upload, Download } from "lucide-react";
-import SearchBar from "../../../components/SearchBar";
 import { useGetRoute, useAddRoute, useDeleteRoute, useUpdateRoute, useBulkAddRoute, useBulkGetRoute } from "../hooks/route.hooks";
 import FileUploadPopup from "../../../components/FileUploadBox";
 import routeExcelSample from "../../../../public/routeExcelSample.PNG";
 import FileUploading from "../../../components/FileuploadingLoader";
-import Scroll from "../../../components/Scoll";
-import ErrorComponent from "../../../components/ErrorMessage";
 import { Pagination } from "antd";
-import ActionLoader from "../../../components/Loader/ActionLoader";
-import SubHeader from "../../../components/SubHeader";
+import Subnavbar from "../../../components/Subnavbar";
 
 const TripHome = () => {
 
@@ -23,6 +17,7 @@ const TripHome = () => {
     openFileBox,
     closeFileBox,
     openFilePopup,
+    OpenForm
   } = useRoute();
 
 
@@ -44,34 +39,25 @@ const TripHome = () => {
 
 
   return (
-    < div className="flex flex-col relative min-h-full items-center justify-center bg-slate-100 p-6 " >
+    < div className="flex flex-col relative min-h-full items-center justify-center bg-[#f9fafb]  p-6 " >
 
       {/* header portion  */}
 
       <div className=" w-full">
 
-        <div className="flex justify-between items-center p-3 gap-x-5  relative">
-          <div className="flex-1">
-            <SearchBar search={search} setSearch={setSearch} />
-          </div>
+        <Subnavbar
+          search={search}
+          setSearch={setSearch}
+          ExportPending={ExportPending}
+          openFileBox={openFileBox}
+          ExportData={ExportData}
+          OpenForm={OpenForm}
+          updateId={updateId}
+          name="Route"
 
-          <div className="flex-1  flex justify-end items-center p-3 gap-x-5  relative">
-
-            {ExportPending ? <ActionLoader /> :
-              <SubHeader fn1={openFileBox} fn2={ExportData} />
-            }
-
-            <button
-              onClick={() => setOpenBox(!openAddingBox)}
-              className="bg-blue-700 p-2 rounded-lg text-white cursor-pointer font-bold">
-
-              {updateId ? "Update Route" : "Add Route"}
-
-            </button>
-          </div>
+        />
 
 
-        </div>
 
 
         {
@@ -272,13 +258,24 @@ const TripHome = () => {
             :
             (data && data.data.length > 0) ?
 
-              <div className="flex flex-col gap-y-5">
-
-                <div className="py-5 grid grid-cols-1 lg:grid-cols-4 gap-3  w-full">
-                  {
-                    data.data.map(r => (
+              <div className="overflow-x-auto rounded-2xl border border-slate-200  shadow-sm py-2">
+                <table className="w-full text-left border-collapse mb-3">
+                  <thead className="text-xs uppercase tracking-wider border-b border-slate-200">
+                    <tr>
+                      <th className="px-4 py-3">Sr no.</th>
+                      <th className="px-4 py-3">Route</th>
+                      <th className="px-4 py-3">Diesel</th>
+                      <th className="px-4 py-3">Salary</th>
+                      <th className="px-4 py-3">Incentive</th>
+                      <th className="px-4 py-3">Late Charge</th>
+                      <th className="px-4 py-3 text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.data?.map((r, index) => (
                       <TripCard key={r.id}
                         trip={r}
+                        index={index}
                         handleDelete={deleteMutate}
                         update={setUpData}
                         updatePending={updatePending}
@@ -286,15 +283,9 @@ const TripHome = () => {
                         deletePending={deletePending}
                         deleteId={deleteId}
                       />
-
-                    ))
-                  }
-
-                </div>
-
-                {/* <Pagination /> */}
-
-
+                    ))}
+                  </tbody>
+                </table>
 
                 <Pagination align="center" defaultCurrent={currentPage} pageSize={itemPerPage}
                   total={data?.total}
@@ -304,10 +295,39 @@ const TripHome = () => {
                 />
 
 
-
-
-
               </div>
+
+              // <div className="flex flex-col gap-y-5">
+
+              //   <div className="py-5 grid grid-cols-1 lg:grid-cols-4 gap-3  w-full">
+              //     {
+              //       data.data.map(r => (
+              //         <TripCard key={r.id}
+              //           trip={r}
+              //           handleDelete={deleteMutate}
+              //           update={setUpData}
+              //           updatePending={updatePending}
+              //           createPending={createPending}
+              //           deletePending={deletePending}
+              //           deleteId={deleteId}
+              //         />
+
+              //       ))
+              //     }
+
+              //   </div>
+
+              //   {/* <Pagination /> */}
+
+
+
+
+
+
+
+
+
+              // </div>
               :
               <DataNotFound />
 
