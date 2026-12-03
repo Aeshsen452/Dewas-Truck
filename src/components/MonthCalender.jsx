@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { handleMonthYear } from "../utils/FormatYearMonth";
 import { useDispatch } from "react-redux";
 
-const MonthCalender = ({ calender, SelectingCalender }) => {
+const MonthCalender = ({ calender, SelectingCalender,type="month" }) => {
     const calenderRef = useRef(null);
     const dispatch = useDispatch();
 
@@ -26,9 +26,9 @@ const MonthCalender = ({ calender, SelectingCalender }) => {
             {/* Invisible but NOT hidden */}
             <input
                 ref={calenderRef}
-                type="month"
+                type={type}
                 value={calender}
-                onChange={(e) => { dispatch(SelectingCalender(e.target.value)) }}
+                onChange={(e) => { dispatch(SelectingCalender(e.target.value));console.log(e.target.value) }}
                 className="pointer-events-none absolute right-5 top-5 h-1 w-1 opacity-0"
             />
         </div>

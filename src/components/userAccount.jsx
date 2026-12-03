@@ -17,14 +17,14 @@ const items = [
 
 ];
 const UserMenu = () => (
-    <Dropdown menu={{ items }}>
+    <Dropdown menu={{ items }} trigger={['click']}>
         <a onClick={(e, key) => {
             e.preventDefault();
             console.log(e.target.value)
         }}>
             <Space>
                 <UserOutlined />
-                <DownOutlined />
+              
             </Space>
         </a>
     </Dropdown>

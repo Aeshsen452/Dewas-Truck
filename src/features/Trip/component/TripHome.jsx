@@ -834,7 +834,7 @@ const TripHome = () => {
 
 
       </div>
-      <MonthCalender calender={calender} SelectingCalender={SelectingCalender} />
+      <MonthCalender calender={calender} SelectingCalender={SelectingCalender} type="date" />
 
 
 

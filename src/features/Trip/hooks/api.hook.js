@@ -10,6 +10,7 @@ export const useGetTrip = () => {
     const [debounce, setDebounce] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
     const itemPerPage = 20;
+    const { calender } = useSelector((state) => state.trip)
 
     useEffect(() => {
         let Timer = setTimeout(() => {
@@ -20,9 +21,9 @@ export const useGetTrip = () => {
         return () => clearTimeout(Timer)
     }, [search])
 
-    const url = debounce.trim() || currentPage ? `/trip?search=${debounce}&&skip=${itemPerPage * (currentPage - 1)}&&limit=${itemPerPage}` : `/trip`
+    const url = debounce.trim() || currentPage || calender ? `/trip?search=${debounce}&&skip=${itemPerPage * (currentPage - 1)}&&limit=${itemPerPage}&&calender=${calender}` : `/trip`
     const { data, isPending, error } = useQuery({
-        queryKey: ["trip", debounce, currentPage],
+        queryKey: ["trip", debounce, currentPage, calender],
         queryFn: () => getTripApi(url),
         staleTime: 50000
     })
