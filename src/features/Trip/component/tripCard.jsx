@@ -1,6 +1,6 @@
 import { Pencil, CircleCheckBig } from "lucide-react";
 
-const TripTable = ({ data = [], handleSetUpdate }) => {
+const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
 
     const getStatusColor = (status) => {
         const value = status?.toLowerCase();
@@ -11,6 +11,9 @@ const TripTable = ({ data = [], handleSetUpdate }) => {
 
         if (["late", "incomplete", "pending", "failed"].includes(value)) {
             return "bg-red-100 text-red-700";
+        }
+        if(value=="under-maintainence"){
+          return "bg-yellow-100 text-gray-700";
         }
 
         return "bg-[#f9fafb]  text-gray-700";
@@ -72,6 +75,11 @@ const TripTable = ({ data = [], handleSetUpdate }) => {
             onClick={(e) => e.stopPropagation()}
         >
             <table className="min-w-max w-full text-sm text-left">
+                <caption className="caption-top text-left px-2">
+                    <span className="w-28 h-full text-green-700 font-bold p-2 rounded">
+                        Total Entry : {total}
+                    </span>
+                </caption>
                 <thead className=" text-gray-700">
                     <tr>
                         <th className="px-4 py-3">Action</th>

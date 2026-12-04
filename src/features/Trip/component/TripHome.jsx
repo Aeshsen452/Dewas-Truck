@@ -46,7 +46,8 @@ const TripHome = () => {
     enableTouching,
     setViewData,
     viewData,
-    watch
+    watch,
+    maintaince
   } = useTripHook();
 
   //  Trip fetching data  
@@ -155,8 +156,6 @@ const TripHome = () => {
           </div>
 
 
-
-
         </div>
 
 
@@ -210,83 +209,39 @@ const TripHome = () => {
 
               {/* Rps  */}
 
-              <div className="" >
+              {
+                !maintaince &&
 
-                <input
-                  {...register("rps", {
-                    required: "* RPS Number is Required",
-                    maxLength: {
-                      value: 10,
-                      message: "* Maximum Length is 10"
-                    },
-                    minLength: {
-                      value: 5,
-                      message: "* Minimum Length is 5"
-                    }
-                  })}
-                  type="number"
 
-                  placeholder="Enter RPS Number (ex: 800****)"
-                  className="border border-gray-400 p-3 outline-none rounded w-full " />
+                <div className="" >
 
-                {
-                  errors.rps &&
-                  <p className="text-red-700 text-sm">  {errors.rps.message} </p>
-                }
+                  <input
+                    {...register("rps", {
+                      required: "* RPS Number is Required",
+                      maxLength: {
+                        value: 10,
+                        message: "* Maximum Length is 10"
+                      },
+                      minLength: {
+                        value: 5,
+                        message: "* Minimum Length is 5"
+                      }
+                    })}
+                    type="number"
 
-              </div>
+                    placeholder="Enter RPS Number (ex: 800****)"
+                    className="border border-gray-400 p-3 outline-none rounded w-full " />
+
+                  {
+                    errors.rps &&
+                    <p className="text-red-700 text-sm">  {errors.rps.message} </p>
+                  }
+
+                </div>
+              }
 
 
               {/* Driver Name  */}
-              {/* {driverPending ?
-
-                <div className="w-full  flex justify-center items-center">
-                  <DataSpinner />
-                </div>
-                : driverData && driverData?.data.length > 0 ?
-                  <div className="" >
-
-
-                    <input
-                      {...register("driverName", {
-                        required: "* Driver Name is Required",
-                        maxLength: {
-                          value: 50,
-                          message: "* Maximum Length is 50"
-                        },
-                        minLength: {
-                          value: 2,
-                          message: "* Minimum Lenght is 2"
-                        }
-                      })}
-                      type="text"
-                      list='driver'
-                      placeholder="Enter Driver Name"
-                      className="border border-gray-400 p-3 outline-none rounded w-full " />
-
-
-
-                    <datalist id="driver">
-                      {driverData?.data.map((d) => (
-                        <option key={d.driverName} value={d.driverName}>
-                          {d.driverName}
-                        </option>
-                      ))}
-                    </datalist>
-
-
-
-                    {
-                      errors.driverName &&
-                      <p className="text-red-700 text-sm">  {errors.driverName.message} </p>
-                    }
-
-                  </div>
-                  :
-                  <></>
-
-
-              } */}
 
 
 
@@ -335,56 +290,7 @@ const TripHome = () => {
 
               {/* Vehicle Number  */}
 
-              {/* {vehiclePending ?
-                <div className="w-full flex justify-center items-center">
-                  <DataSpinner />
-                </div>
-                : vehicleData && vehicleData?.data.length > 0 ?
 
-                  <div className="" >
-
-
-                    <input
-                      {...register("vehicleNumber", {
-                        required: "* Vehicle Number is Required",
-                        maxLength: {
-                          value: 30,
-                          message: "* Maximum Length is 30"
-                        },
-                        minLength: {
-                          value: 5,
-                          message: "* Minimum Lenght is 5"
-                        }
-                      })}
-                      type="text"
-                      list='vehicles'
-                      placeholder="Enter Vehicle Number (ex: MP 09 AB 1234)"
-                      className="border border-gray-400 p-3 outline-none rounded w-full " />
-
-
-
-                    <datalist id='vehicles'
-
-                      className='border border-amber-900 p-2 rounded w-full'>
-
-                      {
-                        vehicleData?.data.map((v) => (<option value={v.vehicleNumber}> {v.vehicleNumber} </option>))
-                      }
-                    </datalist>
-
-
-
-                    {
-                      errors.vehicleNumber &&
-                      <p className="text-red-700 text-sm">  {errors.vehicleNumber.message} </p>
-                    }
-
-                  </div>
-
-                  :
-                  <></>
-
-              } */}
 
 
               <div className="" >
@@ -432,53 +338,7 @@ const TripHome = () => {
               {/* Route  */}
 
 
-              {/* {routePending ?
-                <div className="w-full flex justify-center items-center h-12">
-                  <DataSpinner />
-                </div>
-                : routeData && routeData?.data?.length > 0 ?
-                  <div className="" >
 
-
-                    <input
-                      {...register("route", {
-                        required: "* Route Number is Required",
-                        maxLength: {
-                          value: 50,
-                          message: "* Maximum Length is 50"
-                        },
-                        minLength: {
-                          value: 5,
-                          message: "* Minimum Lenght is 5"
-                        }
-                      })}
-                      type="text"
-                      list='route'
-                      placeholder="ex. Indore-Pithampur"
-                      className="border border-gray-400 p-3 outline-none rounded w-full " />
-
-
-
-                    <datalist id='route'
-
-                      className='border border-amber-900 p-2 rounded w-full'>
-
-                      {
-                        routeData?.data.map((r) => (<option value={r.route}> {r.route} </option>))
-                      }
-                    </datalist>
-
-
-
-                    {
-                      errors.route &&
-                      <p className="text-red-700 text-sm">  {errors.route.message} </p>
-                    }
-
-                  </div>
-                  :
-                  <></>
-              } */}
 
               <div className="" >
 
@@ -521,97 +381,133 @@ const TripHome = () => {
 
               </div>
 
+              {maintaince &&
+
+                <div className="" >
+
+
+                  <input
+                    {...register("desiel", {
+                      required: "* Desiel  is Required",
+                      maxLength: {
+                        value: 3,
+                        message: "* maximum desiel provided"
+                      }
+                    })}
+                    type="number"
+                    placeholder="Enter Diesel"
+                    className="border border-gray-400 p-3 outline-none rounded w-full " />
+
+
+
+
+                  {
+                    errors.desiel &&
+                    <p className="text-red-700 text-sm">  {errors.desiel.message} </p>
+                  }
+
+                </div>
+
+              }
+
             </div>
 
 
             {/* Time Input  */}
 
-            <div className=" grid grid-cols-3 pt-2 px-5 gap-5 rounded">
+            {!maintaince &&
 
 
-              {/* Dispatch Time (gadi kab nikli) */}
-
-              <div className="" >
-                <p className="flex justify-center py-2">Dispatch Time</p>
-
-                <input
-                  {...register("dispatchTime", {
-                    required: "* Dispatch Time is Required",
-
-                  })}
-                  type="datetime-local"
-                  className="border border-gray-400 p-3 outline-none rounded w-full " />
-
-                {
-                  errors.dispatchTime &&
-                  <p className="text-red-700 text-sm">  {errors.dispatchTime.message} </p>
-                }
-
-              </div>
+              <div className=" grid grid-cols-3 pt-2 px-5 gap-5 rounded">
 
 
-              {/* In Time (means gadi kab pauchi)  */}
+                {/* Dispatch Time (gadi kab nikli) */}
 
-              <div className="" >
-                <p className="flex justify-center py-2">In Time</p>
+                <div className="" >
+                  <p className="flex justify-center py-2">Dispatch Time</p>
 
-                <input
-                  {...register("inTime")}
-                  type="datetime-local"
-                  className="border border-gray-400 p-3 outline-none rounded w-full " />
+                  <input
+                    {...register("dispatchTime", {
+                      required: "* Dispatch Time is Required",
+
+                    })}
+                    type="datetime-local"
+                    className="border border-gray-400 p-3 outline-none rounded w-full " />
+
+                  {
+                    errors.dispatchTime &&
+                    <p className="text-red-700 text-sm">  {errors.dispatchTime.message} </p>
+                  }
+
+                </div>
+
+
+                {/* In Time (means gadi kab pauchi)  */}
+
+                <div className="" >
+                  <p className="flex justify-center py-2">In Time</p>
+
+                  <input
+                    {...register("inTime")}
+                    type="datetime-local"
+                    className="border border-gray-400 p-3 outline-none rounded w-full " />
 
 
 
-              </div>
+                </div>
 
-              {/* Given Time and mintues in hour */}
+                {/* Given Time and mintues in hour */}
 
-              <div className="" >
-                <p className="flex justify-center py-2">Given Time </p>
+                <div className="" >
+                  <p className="flex justify-center py-2">Given Time </p>
 
-                <div className="flex gap-x-2">
+                  <div className="flex gap-x-2">
 
-                  <div>
-                    <input
-                      {...register("givenHour", {
-                        required: "* Given Hour is Required",
-                        maxLength: {
-                          value: 3,
-                          message: "maximum 999 hours allowed "
-                        }
+                    <div>
+                      <input
+                        {...register("givenHour", {
+                          required: "* Given Hour is Required",
+                          maxLength: {
+                            value: 3,
+                            message: "maximum 999 hours allowed "
+                          }
 
-                      })}
-                      placeholder="Enter Hours"
-                      type="number"
-                      className="border border-gray-400 p-3 outline-none rounded w-full " />
+                        })}
+                        placeholder="Enter Hours"
+                        type="number"
+                        className="border border-gray-400 p-3 outline-none rounded w-full " />
 
-                    {
-                      errors.givenHour &&
-                      <p className="text-red-700 text-sm">  {errors.givenHour.message} </p>
-                    }
+                      {
+                        errors.givenHour &&
+                        <p className="text-red-700 text-sm">  {errors.givenHour.message} </p>
+                      }
+                    </div>
+
+                    <div>
+                      <input
+                        {...register("givenMinutes", {
+                          required: "* Given Minutes is Required",
+                          maxLength: {
+                            value: 2,
+                            message: "allowed 60 minutes"
+                          }
+
+                        })}
+                        placeholder="Enter Minutes"
+                        type="number"
+                        className="border border-gray-400 p-3 outline-none rounded w-full " />
+
+                      {
+                        errors.givenMinutes &&
+                        <p className="text-red-700 text-sm">  {errors.givenMinutes.message} </p>
+                      }
+                    </div>
+
+
+
+
+
                   </div>
-
-                  <div>
-                    <input
-                      {...register("givenMinutes", {
-                        required: "* Given Minutes is Required",
-                        maxLength: {
-                          value: 2,
-                          message: "allowed 60 minutes"
-                        }
-
-                      })}
-                      placeholder="Enter Minutes"
-                      type="number"
-                      className="border border-gray-400 p-3 outline-none rounded w-full " />
-
-                    {
-                      errors.givenMinutes &&
-                      <p className="text-red-700 text-sm">  {errors.givenMinutes.message} </p>
-                    }
-                  </div>
-
-
 
 
 
@@ -619,10 +515,12 @@ const TripHome = () => {
 
 
 
+
+
+
+
               </div>
-
-
-            </div>
+            }
 
 
             {/* Loading Time Inputs And Touching points   */}
@@ -865,6 +763,7 @@ const TripHome = () => {
                 <TripTable
                   data={data?.data}
                   handleSetUpdate={handleSetUpdate}
+                  total={data.total || 0}
                 />
 
 

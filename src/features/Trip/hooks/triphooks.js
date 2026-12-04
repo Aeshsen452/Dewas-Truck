@@ -49,6 +49,7 @@ const useTripHook = () => {
     });
 
     const [enableTouching, setTouching] = useState(false);
+    const [maintaince, setMaintaince] = useState(false);
 
     //    watch the value of route to auto fill the touching point and enable loaded and unloaded 
     const point = watch("route");
@@ -57,15 +58,22 @@ const useTripHook = () => {
 
     // this fn check if points changes 
     useEffect(() => {
+
         const routes = point.split("-");
         if (routes.length > 2) {
             setValue("touchingPoint", routes[1])
             setTouching(true);
+            setMaintaince(false)
+        } else if (point === "Under maintenance") {
+            setMaintaince(true)
         } else {
             setValue("touchingPoint", "")
             setTouching(false);
+            setMaintaince(false)
         }
     }, [point])
+
+
 
 
     // opening form fn 
@@ -138,7 +146,8 @@ const useTripHook = () => {
         enableTouching,
         setViewData,
         viewData,
-        watch
+        watch,
+        maintaince
 
     }
 }
