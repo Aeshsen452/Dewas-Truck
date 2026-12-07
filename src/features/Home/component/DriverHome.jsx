@@ -38,7 +38,7 @@ export default function DriverDashboard() {
             <header className="pt-3 flex flex-col w-full justify-end">
                 <div className="px-6">
 
-                    <MonthCalender calender={calender} SelectingCalender={SelectingCalender} />
+                    <MonthCalender SelectingCalenderState={SelectingCalender} />
                 </div>
 
                 {

@@ -1,10 +1,15 @@
 import { NavLink } from "react-router";
 import UserMenu from "./userAccount";
+import { Badge, Avatar } from "antd"
+import { Bell } from "lucide-react";
 
 const Navbar = () => {
+    const url = 'https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg'
     return (
-        <nav className="w-full border-b border-gray-200 sticky top-0 z-50 bg-white" onClick={(e) => e.stopPropagation()}>
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        <nav className="w-full  sticky top-0 z-50 
+        rounded-2xl border border-white/40 bg-transparent  shadow-lg shadow-slate-900/5 backdrop-blur-md
+        bg-blur" onClick={(e) => e.stopPropagation()}>
+            <div className="w-full flex h-16  items-center justify-between px-6">
 
                 {/* Left */}
                 <div className="flex-1">
@@ -83,8 +88,19 @@ const Navbar = () => {
                 </div>
 
                 {/* Right */}
-                <div className="flex flex-1 justify-end text-base ">
-                    <UserMenu />
+                <div className="flex flex-1 justify-end items-center text-base gap-x-2 ">
+                    <UserMenu size={22} />
+
+                    <Badge count={0}>
+                        <Avatar
+                            style={{ backgroundColor: '#fde3cf', color: '#f56a00' }}
+                            shape="circle"
+                            size="small"
+                            icon={<Bell size={19} />}
+                        />
+
+                    </Badge>
+
                 </div>
 
             </div>

@@ -1,4 +1,5 @@
 import { Pencil, CircleCheckBig } from "lucide-react";
+import SeeMoreBox from "../../../components/Expand";
 
 const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
 
@@ -6,21 +7,21 @@ const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
         const value = status?.toLowerCase();
 
         if (["early", "complete", "completed", "success"].includes(value)) {
-            return "bg-green-100 text-green-700";
+            return " text-green-700";
         }
 
         if (["late", "incomplete", "pending", "failed"].includes(value)) {
-            return "bg-red-100 text-red-700";
+            return " text-red-700";
         }
-        if(value=="under-maintainence"){
-          return "bg-yellow-100 text-gray-700";
+        if (value == "under-maintainence") {
+            return " text-gray-700";
         }
 
-        return "bg-[#f9fafb]  text-gray-700";
+        return " text-gray-700";
     };
 
     const StatusBadge = ({ status }) => (
-        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(status)}`}>
+        <span className={`px-3 py-1   text-xs font-semibold ${getStatusColor(status)}`}>
 
             {status || "—"}
         </span>
@@ -43,30 +44,41 @@ const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
         { label: "In Time", key: "inTime" },
         { label: "Given Hour", key: "givenHour" },
         { label: "Given Minutes", key: "givenMinutes" },
+
+        // These are all Touching  points 
+
         { label: "Touching Point", key: "touchingPoint" },
         { label: "Unload Time", key: "unloadTime" },
         { label: "Load Time", key: "loadTime" },
         { label: "Load Hour", key: "loadhour" },
         { label: "Load Minute", key: "loadminute" },
+        { label: "Load Status", key: "loadStatus", status: true },
+        { label: "Loaded Time Difference", key: "loadedTimeDifference" },
+        { label: "Loaded Time Taken", key: "loadedTimeTaken" },
+
+
+
+
         { label: "Remark", key: "remark" },
-        // { label: "Refunded Amount", key: "refundedamount" },
-        // { label: "Incentive", key: "payroll.incentive" },
-        // { label: "Penalty", key: "payroll.penalty" },
-        // { label: "Trip Time Difference", key: "payroll.tripTimeDifference" },
-        // { label: "Trip Salary", key: "payroll.tripSalary" },
-        // { label: "Total Salary", key: "payroll.TotalSalary" },
+        { label: "Refunded Amount", key: "refundedamount" },
+        { label: "Incentive", key: "payroll.incentive" },
+        { label: "Penalty", key: "payroll.penalty" },
+        { label: "Trip Time Difference", key: "payroll.tripTimeDifference" },
+        { label: "Trip Salary", key: "payroll.tripSalary" },
+        { label: "Total Salary", key: "payroll.TotalSalary" },
         { label: "Trip Status", key: "payroll.tripStatus", status: true },
-        // { label: "Trip Time Taken", key: "payroll.tripTimeTaken" },
-        // { label: "Trip Late Charge", key: "payroll.TripLateCharge" },
-        // { label: "Trip Incentive", key: "payroll.TripIncentiveAmount" },
-        // { label: "Diesel Used", key: "payroll.DieselUsed" },
-        // { label: "Closing Status", key: "closingStatus", status: true },
-        // { label: "Load Status", key: "loadStatus", status: true },
-        // { label: "Loaded Time Difference", key: "loadedTimeDifference" },
-        // { label: "Loaded Time Taken", key: "loadedTimeTaken" },
+        { label: "Trip Time Taken", key: "payroll.tripTimeTaken" },
+        { label: "Trip Late Charge", key: "payroll.TripLateCharge" },
+        { label: "Trip Incentive", key: "payroll.TripIncentiveAmount" },
+        { label: "Diesel Used", key: "DieselUsed" },
+        { label: "Closing Status", key: "closingStatus", status: true },
+
+
+
     ];
 
     const getValue = (obj, path) => {
+
         return path.split(".").reduce((acc, key) => acc?.[key], obj);
     };
 
@@ -84,7 +96,12 @@ const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
                     <tr>
                         <th className="px-4 py-3">Action</th>
                         {columns.map((col) => (
-                            <th key={col.key} className="px-4 py-3 whitespace-nowrap">
+                            <th key={col.key} className={`px-4 py-3 text-center whitespace-nowrap ${["Touching Point", "Unload Time", "Load Time", "Load Hour", "Load Minute", "Load Status", "Loaded Time Difference",
+                                "Loaded Time Taken"
+                            ].includes(col.label)
+                                ? "border-2 border-amber-600"
+                                : ""
+                                }`}>
                                 {col.label}
                             </th>
                         ))}
@@ -106,7 +123,7 @@ const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
                                         item?.closingStatus === "complete" ? item?.payroll?.tripStatus ?? "" : ""
                                     )}`}
                                 >
-                                    <td className="px-4 py-3 flex gap-x-2">
+                                    <td className="px-4 py-3 flex gap-x-2 text-center ">
 
                                         {
                                             item?.closingStatus === "complete" &&
@@ -129,9 +146,33 @@ const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
 
                                     {columns.map((col) => {
                                         const value = getValue(item, col.key);
+                                        if (col.label === "Remark") {
+                                            return <td
+                                                key={col.key}
+                                                className={`text-center  px-4 py-3 whitespace-nowrap`}
+
+                                            >
+                                                {
+                                                    formatValue(value) === "—" ?
+                                                        "—" : <SeeMoreBox>  {formatValue(value)} </SeeMoreBox>
+                                                }
+
+                                            </td>
+
+
+
+                                        }
 
                                         return (
-                                            <td key={col.key} className="px-4 py-3 whitespace-nowrap">
+                                            <td
+                                                key={col.key}
+                                                className={`text-center  px-4 py-3 whitespace-nowrap ${["Touching Point", "Unload Time", "Load Time", "Load Hour", "Load Minute", "Load Status", "Loaded Time Difference",
+                                                    "Loaded Time Taken"
+                                                ].includes(col.label)
+                                                    ? "border-2 border-amber-600"
+                                                    : ""
+                                                    }`}
+                                            >
                                                 {col.status ? (
                                                     <StatusBadge status={value} />
                                                 ) : (

@@ -54,7 +54,7 @@ const HomePage = () => {
     // main 
 
     return (
-        < div className="flex flex-col relative min-h-full items-center justify-center bg-[#f9fafb]  p-6 " >
+        < div className="flex flex-col relative min-h-full items-center justify-center bg-[#f9fafb]  p-3 " >
 
 
 

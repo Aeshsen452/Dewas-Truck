@@ -22,10 +22,10 @@ const UserMenu = () => (
             e.preventDefault();
             console.log(e.target.value)
         }}>
-            <Space>
-                <UserOutlined />
-              
-            </Space>
+
+            <UserOutlined className='cursor-pointer' />
+
+
         </a>
     </Dropdown>
 );

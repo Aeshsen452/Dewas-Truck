@@ -1,30 +1,19 @@
 import useTripHook from "../hooks/triphooks"
-import { Menu, Search, Upload, Download, ArrowBigUpDash } from "lucide-react";
 import DataNotFound from "../../../components/NotFound";
 import DataFetchingSpinner from "../../../components/Loader/DataFetchingSpinner";
-import TripCard from "./tripCard";
-import SearchBar from "../../../components/SearchBar";
 import { useGetTrip, useAddTrip, useDeletTrip, useUpdateTrip, useBulkAddTrip, useExportBulkTrip } from "../hooks/api.hook";
 import { useGetDriver } from "../../driver/hooks/api.hooks";
 import { useGetVehicle } from "../../vehicles/hooks/api.hooks";
 import { useGetRoute } from "../../triproute/hooks/route.hooks";
-import DataSpinner from "../../../components/Loader/DataSpinner";
 import FileUploading from "../../../components/FileuploadingLoader";
 import FileUploadPopup from "../../../components/FileUploadBox";
 import tripExcelSample from "../../../../public/tripExcelSample.PNG";
-import Scroll from "../../../components/Scoll";
 import ErrorComponent from "../../../components/ErrorMessage";
-import VehicleCard from "./tripShortCard";
-import useModal from "../../../components/Modal/Modal";
 import { Pagination } from "antd";
-import ActionLoader from "../../../components/Loader/ActionLoader";
-import ErrorResult from "../../../components/ResultMessageBox/ErrorResult";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import TripTable from "./tripCard";
-import MonthCalender from "../../../components/MonthCalender";
 import { SelectingCalender } from "../state/trip.state";
-import { useSelector } from "react-redux";
-import ExcelDropDown from "../../../components/DropDown";
+import Subnavbar from "../../../components/Subnavbar";
 
 const TripHome = () => {
 
@@ -70,16 +59,15 @@ const TripHome = () => {
 
   const { bulkAddTrip, bulkPending, bulkError, progress, excelFile } = useBulkAddTrip();
 
-  const { contextHolder, handleClick } = useModal();
-
   const { ExportData, ExportPending } = useExportBulkTrip();
-
-  const { calender } = useSelector((state) => state.trip)
-
 
   const driverNamePlaced = watch("driverName");
   const VehiclesNamePlaced = watch("vehicleNumber")
   const routeNamePlaced = watch("route")
+
+
+
+
 
   useEffect(() => {
     if (driverNamePlaced) {
@@ -108,55 +96,27 @@ const TripHome = () => {
   }
 
 
-
   // main 
 
   return (
-    < div className="flex flex-col relative min-h-full items-center justify-center bg-[#f9fafb] p-6 " >
+    < div className="flex flex-col relative min-h-full items-center justify-center bg-[#f9fafb] p-3 " >
 
-      {contextHolder}
+
 
       {/* header portion  */}
-      <div className=" w-full" onClick={(e) => e.stopPropagation()}>
-        <div className="flex flex-col lg:flex-row justify-between items-center  gap-x-5  relative">
-
-          <div className="lg:flex-1 w-full">
-            <SearchBar search={search} setSearch={setSearch} />
-          </div>
-
-          <div className="flex-1 flex justify-end items-center py-2 gap-x-5">
-
-            <div>
-              <MonthCalender calender={calender} SelectingCalender={SelectingCalender} type="date" />
-            </div>
-
-
-            {ExportPending ? <ActionLoader /> :
-              <ExcelDropDown fn1={openFileBox} fn2={ExportData} />
-            }
-
-
-
-            <div>
-              <button
-                onClick={OpenForm}
-                className="bg-blue-700 p-2 rounded-lg text-white cursor-pointer font-bold">
-
-                {updateId ? "Update Trip" : " Add Trip"}
-
-              </button>
-
-
-
-            </div>
-
-
-
-
-          </div>
-
-
-        </div>
+      <div className=" w-full" >
+        <Subnavbar
+          search={search}
+          setSearch={setSearch}
+          ExportPending={ExportPending}
+          openFileBox={openFileBox}
+          ExportData={ExportData}
+          OpenForm={OpenForm}
+          updateId={updateId}
+          name="Trip"
+          showcalender={true}
+          SelectingCalender={SelectingCalender}
+        />
 
 
 
