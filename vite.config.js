@@ -13,10 +13,10 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     server: {
       proxy: {
-        "/api": {
+        "/api": VITE_API_URL ? {
           target: VITE_API_URL,
           changeOrigin: true,
-        }
+        } : ""
       }
     }
   }
