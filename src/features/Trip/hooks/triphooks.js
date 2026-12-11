@@ -64,7 +64,7 @@ const useTripHook = () => {
             setValue("touchingPoint", routes[1])
             setTouching(true);
             setMaintaince(false)
-        } else if (point === "Under maintenance") {
+        } else if (point === "Under_Maintainence") {
             setMaintaince(true)
         } else {
             setValue("touchingPoint", "")
