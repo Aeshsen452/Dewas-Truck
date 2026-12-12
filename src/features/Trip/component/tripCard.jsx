@@ -1,5 +1,6 @@
 import { Pencil, CircleCheckBig } from "lucide-react";
 import SeeMoreBox from "../../../components/Expand";
+import { useState } from "react";
 
 const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
 
@@ -82,6 +83,10 @@ const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
         return path.split(".").reduce((acc, key) => acc?.[key], obj);
     };
 
+    const [isSelected, setIsSelected] = useState([]);
+
+
+
     return (
         <div className="w-full overflow-scroll rounded-xl border border-gray-200 py-8"
             onClick={(e) => e.stopPropagation()}
@@ -117,13 +122,45 @@ const TripTable = ({ data = [], handleSetUpdate, total = 0 }) => {
                             return (
 
 
+                                // <tr
+                                //     key={item._id || index}
+                                //     className={`border-t border-slate-200
+                                //         hover:bg-gray-300
+                                //         cursor-pointer
+                                //         ${getStatusColor(
+                                //         item?.closingStatus === "complete" ? item?.payroll?.tripStatus ?? "" : ""
+                                //     )}`}
+
+                                // >
+
+
                                 <tr
-                                    key={item._id || index}
-                                    className={`border-t border-slate-200 ${getStatusColor(
+                                    key={item._id || index
+                                    }
+                                    className={`group border-t border-slate-200
+                                            hover:bg-gray-200
+                                            ${isSelected.includes(item._id) ? "bg-gray-300" : ""}
+                                             cursor-pointer
+                                         not-visited:  ${getStatusColor(
                                         item?.closingStatus === "complete" ? item?.payroll?.tripStatus ?? "" : ""
                                     )}`}
+                                    onClick={() => {
+                                        if (isSelected.includes(item._id)) {
+                                            setIsSelected(isSelected.filter((id) => id !== item._id));
+                                        } else {
+                                            setIsSelected([...isSelected, item._id]);
+                                        }
+                                    }}
                                 >
+
                                     <td className="px-4 py-3 flex gap-x-2 text-center ">
+
+
+
+
+                                    
+
+
 
                                         {
                                             item?.closingStatus === "complete" &&

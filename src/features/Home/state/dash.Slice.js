@@ -4,7 +4,7 @@ const DashSlice = createSlice({
     name: "Dash",
     initialState: {
         selectedDriver: "",
-        calender: []
+        calender: ""
     },
     reducers: {
         SelectingDriver: (state, actions) => {
