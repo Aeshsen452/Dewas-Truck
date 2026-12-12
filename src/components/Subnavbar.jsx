@@ -16,13 +16,17 @@ const Subnavbar = ({
     showcalender = false,
     SelectingCalender,
     name = "",
-    DownloadSheet = false
+    DownloadSheet = false,
+    showSearch = true
 }) => {
     return (
         <div className="flex flex-col lg:flex-row justify-between items-center gap-x-5">
 
             <div className="w-full">
-                <SearchBar search={search} setSearch={setSearch} />
+                {
+                    showSearch && <SearchBar search={search} setSearch={setSearch} />
+                }
+
             </div>
 
             <div className=" flex justify-end items-center py-2 gap-x-3">

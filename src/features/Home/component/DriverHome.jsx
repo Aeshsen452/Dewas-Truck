@@ -45,6 +45,7 @@ export default function DriverDashboard() {
                 DownloadSheet={!selectedDriver && calender && data && data.data.length > 0}
                 ExportData={ExportData}
                 ExportPending={ExportPending}
+                showSearch={!selectedDriver && data && data.data.length > 0}
             />
 
 
